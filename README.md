@@ -8,3 +8,5 @@ domain in `CNAME`.
 - Vazirmatn font, dark minimal design
 - Blog posts live in the `POSTS` array inside `index.html`;
   copy one block and edit it to publish a new post
+
+Live at https://buildlog.cv
