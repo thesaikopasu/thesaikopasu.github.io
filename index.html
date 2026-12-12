@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Erfan — frontend developer. Real projects: desktop apps, Telegram bots and automation tools." />
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap" rel="stylesheet" />
+    <title>Erfan — Frontend Developer</title>
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root {
+        --bg: #0a0d0b;
+        --bg-2: #10140f;
+        --panel: #121713;
+        --ink: #e9ede8;
+        --muted: #9aa79c;
+        --faint: #6c7a6e;
+        --line: #232b24;
+        --green: #5ec98a;
+        --green-deep: #2f7d52;
+        --purple: #b39df0;
+        --mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, "Liberation Mono", monospace;
+        --sans: "Vazirmatn", system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--sans);
+        font-size: 17px;
+        line-height: 1.85;
+        -webkit-font-smoothing: antialiased;
+      }
+      html[lang="en"] body { line-height: 1.65; }
+      ::selection { background: var(--green-deep); color: #fff; }
+      a { color: inherit; }
+      .wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
+
+      /* ---------- nav ---------- */
+      header {
+        position: sticky; top: 0; z-index: 20;
+        background: rgba(10, 13, 11, .88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav {
+        display: flex; align-items: center; gap: 8px 28px; flex-wrap: wrap;
+        padding-block: 10px;
+      }
+      .brand {
+        font-family: var(--mono); font-size: 16px; font-weight: 700;
+        letter-spacing: .02em; text-decoration: none; padding: 6px 0;
+        direction: ltr;
+      }
+      .brand .dot { color: var(--green); }
+      .nav nav { display: flex; gap: 2px 18px; flex-wrap: wrap; margin-inline-start: auto; }
+      .nav nav a {
+        color: var(--muted); text-decoration: none; font-size: 15px;
+        padding: 8px 2px; display: inline-flex; align-items: center; min-height: 38px;
+      }
+      .nav nav a:hover { color: var(--ink); }
+      /* segmented language switch: fixed LTR order and equal segments,
+         so it never moves or resizes when the page flips direction */
+      .lang {
+        --seg-w: 52px;
+        position: relative; display: inline-flex; flex: none;
+        padding: 3px; direction: ltr;
+        background: var(--bg-2); border: 1px solid var(--line); border-radius: 999px;
+      }
+      .lang-thumb {
+        position: absolute; top: 3px; bottom: 3px; left: 3px; width: var(--seg-w);
+        background: var(--green); border-radius: 999px;
+        transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+      }
+      html[lang="en"] .lang-thumb { transform: translateX(var(--seg-w)); }
+      .lang button {
+        position: relative; z-index: 1;
+        appearance: none; border: 0; background: transparent; cursor: pointer;
+        width: var(--seg-w); min-height: 36px; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: var(--muted); font-family: var(--sans); font-size: 14px; font-weight: 700;
+        line-height: 1; border-radius: 999px;
+        transition: color .2s ease;
+      }
+      .lang button#lang-en { font-size: 13px; letter-spacing: .06em; }
+      .lang button:hover { color: var(--ink); }
+      .lang button[aria-pressed="true"] { color: #08130c; }
+      .lang button:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+
+      /* ---------- hero ---------- */
+      .hero { padding: 76px 0 84px; border-bottom: 1px solid var(--line); }
+      .hero-grid {
+        display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center;
+      }
+      h1 {
+        font-size: clamp(38px, 6vw, 62px); line-height: 1.35; margin: 0;
+        font-weight: 800; letter-spacing: -.01em;
+      }
+      html[lang="en"] h1 { line-height: 1.12; }
+      h1 .name { color: var(--green); }
+      .hero .lede {
+        font-size: clamp(19px, 2.4vw, 23px); line-height: 1.8; margin: 18px 0 0;
+        color: var(--ink); font-weight: 600; max-width: 30em;
+      }
+      .hero .sub { color: var(--muted); margin: 12px 0 0; max-width: 34em; }
+      .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 34px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        min-height: 48px; padding: 8px 26px; border-radius: 8px;
+        font-size: 16px; font-weight: 700; text-decoration: none; cursor: pointer;
+        border: 1px solid transparent; font-family: inherit;
+        transition: background .18s, border-color .18s, color .18s;
+      }
+      .btn-solid { background: var(--green); color: #08130c; }
+      .btn-solid:hover { background: #76d99f; }
+      .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--purple); color: var(--purple); }
+
+      /* terminal */
+      .terminal {
+        direction: ltr; text-align: left;
+        background: #0d110e; border: 1px solid var(--line); border-radius: 12px;
+        font-family: var(--mono); overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+      }
+      .term-bar {
+        display: flex; align-items: center; gap: 7px;
+        padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2);
+      }
+      .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2b332c; }
+      .term-bar i:first-child { background: var(--green-deep); }
+      .term-bar i:nth-child(2) { background: #5b4a86; }
+      .term-bar span { margin-left: 10px; font-size: 12.5px; color: var(--faint); }
+      .term-body {
+        padding: 22px 20px 26px; font-size: 14.5px; line-height: 2.05;
+        min-height: 178px; white-space: pre-wrap; word-break: break-word;
+      }
+      .term-body .prompt { color: var(--green); }
+      .term-body .cmd { color: var(--purple); }
+      .term-body .out { color: var(--muted); }
+      .cursor {
+        display: inline-block; width: 8px; height: 1.05em; vertical-align: text-bottom;
+        background: var(--green); margin-left: 2px; animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      /* ---------- sections ---------- */
+      section { padding: 78px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 70px; }
+      .sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 14px; }
+      .sec-head .no { font-family: var(--mono); font-size: 14px; color: var(--green); direction: ltr; }
+      h2 { font-size: clamp(27px, 3.6vw, 36px); margin: 0; font-weight: 800; line-height: 1.4; }
+      .sec-intro { color: var(--muted); max-width: 42em; margin: 0 0 40px; }
+
+      /* filters */
+      .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+      .filters button {
+        appearance: none; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600;
+        color: var(--muted); background: transparent; border: 1px solid var(--line);
+        border-radius: 999px; padding: 6px 20px; min-height: 42px;
+        transition: color .15s, border-color .15s, background .15s;
+      }
+      .filters button:hover { color: var(--ink); border-color: var(--faint); }
+      .filters button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #08130c; }
+
+      /* projects */
+      .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .card {
+        background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+        padding: 28px 28px 24px; display: flex; flex-direction: column;
+        transition: border-color .2s;
+      }
+      .card:hover { border-color: #33503c; }
+      .card[hidden] { display: none; }
+      .card .cat {
+        font-family: var(--mono); font-size: 12px; letter-spacing: .08em;
+        color: var(--purple); text-transform: uppercase; direction: ltr;
+        text-align: start;
+      }
+      html[dir="rtl"] .card .cat { text-align: right; }
+      .card h3 { margin: 10px 0 0; font-size: 22px; font-weight: 750; line-height: 1.4; }
+      .card h3 .latin { direction: ltr; unicode-bidi: embed; }
+      .card p { color: var(--muted); margin: 10px 0 22px; flex: 1; }
+      .tags { display: flex; gap: 7px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+      .tags li {
+        font-family: var(--mono); font-size: 12.5px; color: var(--green);
+        border: 1px solid #26382b; background: #101a12; border-radius: 6px;
+        padding: 2px 10px 3px; direction: ltr; line-height: 1.7;
+      }
+
+      /* skills */
+      .skill-rows { border-top: 1px solid var(--line); }
+      .skill-row {
+        display: grid; grid-template-columns: 240px 1fr; gap: 12px 40px;
+        padding: 26px 0; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .skill-row h3 { margin: 0; font-size: 19px; font-weight: 750; }
+      .skill-row h3 small {
+        display: block; font-family: var(--mono); font-size: 12px; font-weight: 400;
+        color: var(--faint); letter-spacing: .06em; margin-top: 3px; direction: ltr;
+      }
+      html[dir="rtl"] .skill-row h3 small { text-align: right; }
+      .skill-list { display: flex; flex-wrap: wrap; gap: 8px 10px; list-style: none; margin: 0; padding: 0; }
+      .skill-list li {
+        border: 1px solid var(--line); border-radius: 8px; padding: 5px 16px 6px;
+        font-size: 15.5px; background: var(--bg-2); direction: ltr; line-height: 1.7;
+      }
+      .skill-row:first-child .skill-list li { border-color: #2c4634; color: #c9ecd6; }
+
+      /* about */
+      .about-grid { max-width: 640px; }
+      .facts { margin: 0; border-top: 1px solid var(--line); }
+      .facts div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+      .facts dt { font-size: 13.5px; color: var(--faint); margin-bottom: 2px; }
+      .facts dd { margin: 0; font-weight: 650; }
+
+      /* blog */
+      .post-list { border-top: 1px solid var(--line); max-width: 820px; }
+      .post-list[hidden], .post-view[hidden] { display: none; }
+      .post-card {
+        display: block; padding: 28px 4px 30px; text-decoration: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .post-meta {
+        display: flex; gap: 4px 16px; flex-wrap: wrap; align-items: baseline;
+        font-size: 13.5px; color: var(--faint);
+      }
+      .post-meta .tag { color: var(--purple); font-weight: 650; }
+      .post-card h3 {
+        margin: 8px 0 0; font-size: 23px; font-weight: 750; line-height: 1.5;
+        transition: color .18s;
+      }
+      .post-card:hover h3 { color: var(--green); }
+      .post-card p { color: var(--muted); margin: 8px 0 14px; max-width: 40em; }
+      .read-more { color: var(--green); font-weight: 700; font-size: 15px; }
+      html[dir="rtl"] .arrow { display: inline-block; transform: scaleX(-1); }
+      .blog-empty { color: var(--muted); padding: 28px 4px; border-bottom: 1px solid var(--line); margin: 0; }
+      .post-view { max-width: 720px; }
+      .back-link {
+        display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+        color: var(--muted); text-decoration: none; font-weight: 650; font-size: 15.5px;
+        margin-bottom: 18px;
+      }
+      .back-link:hover { color: var(--green); }
+      .post-view h3 {
+        margin: 10px 0 26px; font-size: clamp(28px, 4.4vw, 40px);
+        font-weight: 800; line-height: 1.45;
+      }
+      .prose { color: #c9d2ca; }
+      .prose p { margin: 0 0 20px; }
+      .prose h4 { color: var(--ink); font-size: 21px; font-weight: 750; line-height: 1.5; margin: 36px 0 10px; }
+      .prose h5 { color: var(--ink); font-size: 18px; font-weight: 750; margin: 28px 0 8px; }
+      .prose ul { margin: 0 0 20px; padding-inline-start: 24px; }
+      .prose li { margin-bottom: 8px; }
+      .prose li::marker { color: var(--green); }
+      .prose strong { color: var(--ink); }
+      .prose code {
+        font-family: var(--mono); font-size: .88em; color: var(--green);
+        background: #101a12; border: 1px solid #26382b; border-radius: 6px;
+        padding: 1px 7px 2px; direction: ltr; unicode-bidi: embed;
+      }
+      .prose a { color: var(--green); text-underline-offset: 3px; }
+      .prose a:hover { color: var(--purple); }
+
+      /* contact */
+      .contact-box { max-width: 720px; }
+      .contact-links { display: grid; gap: 12px; margin-top: 8px; }
+      .contact-link {
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+        border: 1px solid var(--line); border-radius: 12px; background: var(--panel);
+        padding: 18px 22px; text-decoration: none; min-height: 64px;
+        transition: border-color .18s; width: 100%; text-align: start;
+        font-family: inherit; font-size: 17px; color: var(--ink); cursor: pointer;
+      }
+      a.contact-link:hover, button.contact-link:hover { border-color: #33503c; }
+      .contact-link .what { font-weight: 750; min-width: 92px; }
+      .contact-link .where {
+        font-family: var(--mono); font-size: 14.5px; color: var(--muted);
+        direction: ltr; unicode-bidi: embed;
+      }
+      .contact-link .go { margin-inline-start: auto; color: var(--green); font-family: var(--mono); font-size: 15px; }
+      html[dir="rtl"] .contact-link .go .arrow { display: inline-block; transform: scaleX(-1); }
+      .copy-state { color: var(--purple); font-size: 14px; font-weight: 650; }
+
+      footer { padding: 34px 0 44px; }
+      .foot {
+        display: flex; gap: 8px 28px; flex-wrap: wrap; align-items: baseline;
+        color: var(--faint); font-size: 14.5px;
+      }
+      .foot .built { margin-inline-start: auto; font-family: var(--mono); font-size: 13px; direction: ltr; }
+      .foot .built b { color: var(--green); font-weight: 600; }
+
+      /* reveal — content stays visible even before it triggers */
+      .js .reveal { transform: translateY(14px); transition: transform .6s ease; }
+      .js .reveal.in { transform: none; }
+
+      :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; border-radius: 4px; }
+
+      @media (max-width: 860px) {
+        .hero { padding: 52px 0 60px; }
+        .hero-grid { grid-template-columns: 1fr; gap: 42px; }
+        .projects { grid-template-columns: 1fr; }
+        .skill-row { grid-template-columns: 1fr; gap: 14px; padding: 22px 0; }
+        section { padding: 58px 0; }
+      }
+      @media (max-width: 560px) {
+        body { font-size: 16.5px; }
+        .wrap { padding-inline: 18px; }
+        .nav { gap: 4px 16px; }
+        .nav nav { order: 3; width: 100%; margin-inline-start: 0; gap: 2px 16px; }
+        .lang { margin-inline-start: auto; }
+        .term-body { font-size: 13px; min-height: 196px; padding: 18px 16px 22px; }
+        .card { padding: 24px 20px 20px; }
+        .contact-link { padding: 16px 18px; gap: 6px 14px; }
+        .contact-link .what { min-width: 0; }
+        .foot .built { margin-inline-start: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+        .js .reveal { opacity: 1; transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="wrap nav">
+        <a class="brand" href="#top">erfan<span class="dot">.</span>dev</a>
+        <nav aria-label="Sections">
+          <a href="#projects" data-i18n="navProjects">پروژه‌ها</a>
+          <a href="#skills" data-i18n="navSkills">مهارت‌ها</a>
+          <a href="#about" data-i18n="navAbout">درباره‌ی من</a>
+          <a href="#blog" data-i18n="navBlog">وبلاگ</a>
+          <a href="#contact" data-i18n="navContact">تماس</a>
+        </nav>
+        <div class="lang" role="group" aria-label="Language / زبان">
+          <span class="lang-thumb" aria-hidden="true"></span>
+          <button type="button" id="lang-fa" aria-pressed="true" aria-label="فارسی" lang="fa">فا</button>
+          <button type="button" id="lang-en" aria-pressed="false" aria-label="English" lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 data-i18n-html="h1">سلام، من <span class="name">Erfan</span>‌ام.</h1>
+            <p class="lede" data-i18n="lede">توسعه‌دهنده‌ی فرانت‌اند؛ با ساختن پروژه‌های واقعی، قدم‌به‌قدم حرفه‌ای می‌شوم.</p>
+            <p class="sub" data-i18n="heroSub">از کلاینت‌های دسکتاپ تا ربات‌های تلگرام و ابزارهای خودکارسازی — هر چیزی که یاد می‌گیرم را به یک پروژه‌ی واقعی تبدیل می‌کنم، نه فقط یک تمرین.</p>
+            <div class="hero-actions">
+              <a class="btn btn-solid" href="#projects" data-i18n="ctaProjects">دیدن پروژه‌ها</a>
+              <a class="btn btn-ghost" href="#contact" data-i18n="ctaContact">تماس با من</a>
+            </div>
+          </div>
+
+          <div class="terminal" aria-hidden="true">
+            <div class="term-bar"><i></i><i></i><i></i><span>erfan@portfolio: ~</span></div>
+            <div class="term-body" id="term"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= PROJECTS ================= -->
+      <section id="projects">
+        <div class="wrap">
+          <div class="sec-head reveal"><span class="no">01</span><h2 data-i18n="projectsTitle">پروژه‌های منتخب</h2></div>
+          <p class="sec-intro reveal" data-i18n="projectsIntro">پروژه‌هایی که برای حل یک نیاز واقعی ساخته‌ام — برای خودم، برای استفاده‌ی روزمره، و برای یاد گرفتن عمیق‌تر.</p>
+
+          <div class="filters reveal" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true" data-i18n="filterAll">همه</button>
+            <button type="button" data-filter="apps" aria-pressed="false" data-i18n="filterApps">اپلیکیشن‌ها</button>
+            <button type="button" data-filter="bots" aria-pressed="false" data-i18n="filterBots">ربات‌ها</button>
+          </div>
+
+          <div class="projects" id="project-grid">
+            <article class="card reveal" data-cat="apps">
+              <span class="cat">Desktop App</span>
+              <h3><span class="latin">Aether</span></h3>
+              <p data-i18n="pAether">کلاینت VPN دسکتاپ با Tauri و React؛ رابطی سبک و سریع برای مدیریت اتصال، بدون شلوغی اضافه.</p>
+              <ul class="tags"><li>Tauri</li><li>React</li><li>Desktop</li></ul>
+            </article>
+
+            <article class="card reveal" data-cat="apps">
+              <span class="cat">Desktop App</span>
+              <h3 data-i18n="pSetarehTitle">Setareh</h3>
+              <p data-i18n="pWin">کلاینت VPN ویندوزی روی هسته‌ی sing-box، ساخته‌شده با Electron برای تجربه‌ای ساده و قابل‌اعتماد.</p>
+              <ul class="tags"><li>Electron</li><li>sing-box</li><li>Windows</li></ul>
+            </article>
+
+            <article class="card reveal" data-cat="bots">
+              <span class="cat">Telegram Bot</span>
+              <h3><span class="latin">Hermes</span></h3>
+              <p data-i18n="pHermes">یوزربات تلگرام برای گزارش‌گیری و خودکارسازی کارهای روزمره؛ دستیار شخصی‌ای که همیشه در دسترس است.</p>
+              <ul class="tags"><li>Telegram</li><li>Userbot</li><li>Automation</li></ul>
+            </article>
+
+            <article class="card reveal" data-cat="bots">
+              <span class="cat">Telegram Bot</span>
+              <h3><span class="latin">War Radar</span></h3>
+              <p data-i18n="pRadar">هشدار خبرها و رویدادهای مهم در تلگرام، به‌محض انتشار — بدون نیاز به چک کردن مداوم منابع.</p>
+              <ul class="tags"><li>Telegram</li><li>Bots</li><li>APIs</li></ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= SKILLS ================= -->
+      <section id="skills">
+        <div class="wrap">
+          <div class="sec-head reveal"><span class="no">02</span><h2 data-i18n="skillsTitle">مهارت‌ها</h2></div>
+          <p class="sec-intro reveal" data-i18n="skillsIntro">ابزارهایی که با آن‌ها پروژه ساخته‌ام. تمرکز اصلی‌ام فرانت‌اند است و هر روز در آن عمیق‌تر می‌شوم.</p>
+
+          <div class="skill-rows reveal">
+            <div class="skill-row">
+              <h3><span data-i18n="skFrontend">فرانت‌اند</span><small>FRONTEND</small></h3>
+              <ul class="skill-list"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>React</li></ul>
+            </div>
+            <div class="skill-row">
+              <h3><span data-i18n="skProgramming">برنامه‌نویسی</span><small>PROGRAMMING</small></h3>
+              <ul class="skill-list"><li>Python</li><li>TypeScript</li><li>Kotlin</li></ul>
+            </div>
+            <div class="skill-row">
+              <h3><span data-i18n="skDesktop">دسکتاپ و ابزارها</span><small>DESKTOP &amp; TOOLS</small></h3>
+              <ul class="skill-list"><li>Tauri</li><li>Electron</li><li>VS Code</li><li>Git</li></ul>
+            </div>
+            <div class="skill-row">
+              <h3><span data-i18n="skAutomation">خودکارسازی</span><small>AUTOMATION</small></h3>
+              <ul class="skill-list"><li>Telegram Bots</li><li>GitHub Actions</li><li>APIs</li></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ABOUT ================= -->
+      <section id="about">
+        <div class="wrap">
+          <div class="sec-head reveal"><span class="no">03</span><h2 data-i18n="aboutTitle">درباره‌ی من</h2></div>
+          <div class="about-grid reveal" style="margin-top:26px">
+            <dl class="facts">
+              <div>
+                <dt data-i18n="factFocusT">تمرکز فعلی</dt>
+                <dd data-i18n="factFocus">فرانت‌اند و فریلنسری</dd>
+              </div>
+              <div>
+                <dt data-i18n="factLearnT">روش یادگیری</dt>
+                <dd data-i18n="factLearn">پروژه‌ی واقعی، قدم‌به‌قدم</dd>
+              </div>
+              <div>
+                <dt data-i18n="factStyleT">سلیقه‌ی طراحی</dt>
+                <dd data-i18n="factStyle">مینیمال، کلاسیک، تیره</dd>
+              </div>
+              <div>
+                <dt data-i18n="factInterestsT">علاقه‌ها</dt>
+                <dd data-i18n="factInterests">یادگیری زبان · برنامه‌نویسی · هوش مصنوعی</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= BLOG ================= -->
+      <section id="blog">
+        <div class="wrap">
+          <div class="sec-head reveal"><span class="no">04</span><h2 data-i18n="blogTitle">وبلاگ</h2></div>
+          <p class="sec-intro reveal" data-i18n="blogIntro">یادداشت‌هایی از مسیر یادگیری و پروژه‌هایی که می‌سازم.</p>
+          <div class="post-list" id="blog-list"></div>
+          <article class="post-view" id="blog-post" hidden></article>
+        </div>
+      </section>
+
+      <!-- ================= CONTACT ================= -->
+      <section id="contact">
+        <div class="wrap">
+          <div class="sec-head reveal"><span class="no">05</span><h2 data-i18n="contactTitle">تماس</h2></div>
+          <p class="sec-intro reveal" data-i18n="contactIntro">پروژه‌ای در ذهن دارید یا سؤالی دارید؟ از هر کدام از این راه‌ها می‌توانید به من برسید.</p>
+
+          <div class="contact-box reveal">
+            <div class="contact-links">
+              <a class="contact-link" href="https://github.com/TheSaikopasu" target="_blank" rel="noopener">
+                <span class="what">GitHub</span>
+                <span class="where">github.com/TheSaikopasu</span>
+                <span class="go"><span class="arrow">→</span></span>
+              </a>
+              <a class="contact-link" href="https://t.me/TheSaikopasu" target="_blank" rel="noopener">
+                <span class="what">Telegram</span>
+                <span class="where">t.me/TheSaikopasu</span>
+                <span class="go"><span class="arrow">→</span></span>
+              </a>
+              <button class="contact-link" type="button" id="copy-email" data-email="Erfan.Business@gmail.com">
+                <span class="what" data-i18n="emailLabel">ایمیل</span>
+                <span class="where">Erfan.Business@gmail.com</span>
+                <span class="go copy-state" id="copy-state" data-i18n="copy">کپی کن</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <span>© <span id="year">2026</span> Erfan</span>
+        <span class="built">Built with <b>HTML</b>, <b>CSS</b> &amp; <b>JavaScript</b></span>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        'use strict';
+
+        /* ---------------- i18n ---------------- */
+        var STRINGS = {
+          fa: {
+            navProjects: 'پروژه‌ها', navSkills: 'مهارت‌ها', navAbout: 'درباره‌ی من', navContact: 'تماس',
+            h1: 'سلام، من <span class="name">Erfan</span>‌ام.',
+            lede: 'توسعه‌دهنده‌ی فرانت‌اند؛ با ساختن پروژه‌های واقعی، قدم‌به‌قدم حرفه‌ای می‌شوم.',
+            heroSub: 'از کلاینت‌های دسکتاپ تا ربات‌های تلگرام و ابزارهای خودکارسازی — هر چیزی که یاد می‌گیرم را به یک پروژه‌ی واقعی تبدیل می‌کنم، نه فقط یک تمرین.',
+            ctaProjects: 'دیدن پروژه‌ها', ctaContact: 'تماس با من',
+            projectsTitle: 'پروژه‌های منتخب',
+            projectsIntro: 'پروژه‌هایی که برای حل یک نیاز واقعی ساخته‌ام — برای خودم، برای استفاده‌ی روزمره، و برای یاد گرفتن عمیق‌تر.',
+            filterAll: 'همه', filterApps: 'اپلیکیشن‌ها', filterBots: 'ربات‌ها',
+            pAether: 'کلاینت VPN دسکتاپ با Tauri و React؛ رابطی سبک و سریع برای مدیریت اتصال، بدون شلوغی اضافه.',
+            pSetarehTitle: 'Setareh',
+            pWin: 'کلاینت VPN ویندوزی روی هسته‌ی sing-box، ساخته‌شده با Electron برای تجربه‌ای ساده و قابل‌اعتماد.',
+            pHermes: 'یوزربات تلگرام برای گزارش‌گیری و خودکارسازی کارهای روزمره؛ دستیار شخصی‌ای که همیشه در دسترس است.',
+            pRadar: 'هشدار خبرها و رویدادهای مهم در تلگرام، به‌محض انتشار — بدون نیاز به چک کردن مداوم منابع.',
+            skillsTitle: 'مهارت‌ها',
+            skillsIntro: 'ابزارهایی که با آن‌ها پروژه ساخته‌ام. تمرکز اصلی‌ام فرانت‌اند است و هر روز در آن عمیق‌تر می‌شوم.',
+            skFrontend: 'فرانت‌اند', skProgramming: 'برنامه‌نویسی', skDesktop: 'دسکتاپ و ابزارها', skAutomation: 'خودکارسازی',
+            aboutTitle: 'درباره‌ی من',
+            factFocusT: 'تمرکز فعلی', factFocus: 'فرانت‌اند و فریلنسری',
+            factLearnT: 'روش یادگیری', factLearn: 'پروژه‌ی واقعی، قدم‌به‌قدم',
+            factStyleT: 'سلیقه‌ی طراحی', factStyle: 'مینیمال، کلاسیک، تیره',
+            factInterestsT: 'علاقه‌ها',
+            factInterests: 'یادگیری زبان · برنامه‌نویسی · هوش مصنوعی',
+            navBlog: 'وبلاگ', blogTitle: 'وبلاگ',
+            blogIntro: 'یادداشت‌هایی از مسیر یادگیری و پروژه‌هایی که می‌سازم.',
+            readMore: 'ادامه مطلب', backToBlog: 'بازگشت به وبلاگ',
+            minRead: 'دقیقه مطالعه', blogEmpty: 'هنوز پستی منتشر نشده است.',
+            contactTitle: 'تماس',
+            contactIntro: 'پروژه‌ای در ذهن دارید یا سؤالی دارید؟ از هر کدام از این راه‌ها می‌توانید به من برسید.',
+            emailLabel: 'ایمیل', copy: 'کپی کن', copied: 'کپی شد ✓', copyFail: 'خودتان کپی کنید'
+          },
+          en: {
+            navProjects: 'Projects', navSkills: 'Skills', navAbout: 'About', navContact: 'Contact',
+            h1: 'Hi, I’m <span class="name">Erfan</span>.',
+            lede: 'A frontend developer becoming a professional by building real projects, step by step.',
+            heroSub: 'From desktop clients to Telegram bots and automation tools — everything I learn turns into a real project, not just an exercise.',
+            ctaProjects: 'See my projects', ctaContact: 'Get in touch',
+            projectsTitle: 'Selected projects',
+            projectsIntro: 'Things I built to solve a real need — for myself, for everyday use, and to learn more deeply.',
+            filterAll: 'All', filterApps: 'Apps', filterBots: 'Bots',
+            pAether: 'A desktop VPN client built with Tauri and React — a light, fast interface for managing connections, with no extra clutter.',
+            pSetarehTitle: 'Setareh',
+            pWin: 'A Windows VPN client on the sing-box core, built with Electron for a simple, reliable experience.',
+            pHermes: 'A Telegram userbot for reporting and automating everyday tasks — a personal assistant that is always within reach.',
+            pRadar: 'Telegram alerts for important news and events as they happen, with no need to keep checking sources.',
+            skillsTitle: 'Skills',
+            skillsIntro: 'The tools I have built projects with. Frontend is my main focus, and I go deeper into it every day.',
+            skFrontend: 'Frontend', skProgramming: 'Programming', skDesktop: 'Desktop & tools', skAutomation: 'Automation',
+            aboutTitle: 'About me',
+            factFocusT: 'Current focus', factFocus: 'Frontend & freelancing',
+            factLearnT: 'How I learn', factLearn: 'Real projects, step by step',
+            factStyleT: 'Design taste', factStyle: 'Minimal, classic, dark',
+            factInterestsT: 'Interests',
+            factInterests: 'Language learning · Programming · Artificial intelligence',
+            navBlog: 'Blog', blogTitle: 'Blog',
+            blogIntro: 'Notes on what I build and what I learn along the way.',
+            readMore: 'Read more', backToBlog: 'Back to the blog',
+            minRead: 'min read', blogEmpty: 'No posts yet.',
+            contactTitle: 'Contact',
+            contactIntro: 'Have a project in mind, or a question? You can reach me through any of these.',
+            emailLabel: 'Email', copy: 'Copy', copied: 'Copied ✓', copyFail: 'Copy it manually'
+          }
+        };
+
+        var lang = 'fa';
+        var faBtn = document.getElementById('lang-fa');
+        var enBtn = document.getElementById('lang-en');
+
+        function setLang(next) {
+          lang = next;
+          var s = STRINGS[lang];
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'fa' ? 'rtl' : 'ltr';
+          faBtn.setAttribute('aria-pressed', String(lang === 'fa'));
+          enBtn.setAttribute('aria-pressed', String(lang === 'en'));
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n');
+            if (s[k] != null) el.textContent = s[k];
+          });
+          document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+            var k = el.getAttribute('data-i18n-html');
+            if (s[k] != null) el.innerHTML = s[k];
+          });
+          if (typeof POSTS !== 'undefined' && POSTS) renderBlog();
+        }
+        faBtn.addEventListener('click', function () { setLang('fa'); });
+        enBtn.addEventListener('click', function () { setLang('en'); });
+
+        /* ---------------- project filters ---------------- */
+        var filterBtns = document.querySelectorAll('[data-filter]');
+        var cards = document.querySelectorAll('#project-grid .card');
+        filterBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var f = btn.getAttribute('data-filter');
+            filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+            cards.forEach(function (card) {
+              var show = f === 'all' || card.getAttribute('data-cat') === f;
+              card.hidden = !show;
+              if (show) card.classList.add('in');
+            });
+          });
+        });
+
+        /* ---------------- copy email ---------------- */
+        var copyBtn = document.getElementById('copy-email');
+        var copyState = document.getElementById('copy-state');
+        var copyTimer = null;
+        copyBtn.addEventListener('click', function () {
+          var email = copyBtn.getAttribute('data-email');
+          function done(ok) {
+            copyState.textContent = ok ? STRINGS[lang].copied : STRINGS[lang].copyFail;
+            clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () { copyState.textContent = STRINGS[lang].copy; }, 2200);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(function () { done(true); }, function () { done(false); });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = email;
+            ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            done(ok);
+          }
+        });
+
+        /* ---------------- وبلاگ / blog ----------------
+           راهنمای نوشتن پست جدید:
+           ۱. یکی از بلوک‌های داخل POSTS را کامل کپی کن و بالای بقیه بگذار
+              (پست‌ها به ترتیب تاریخ، از جدید به قدیم، خودشان مرتب می‌شوند).
+           ۲. این‌ها را عوض کن: id (نام انگلیسی کوتاه با خط تیره، مثل my-new-post)،
+              date (به شکل 2026-12-12)، tag، و برای هر دو زبان fa و en:
+              title (عنوان)، excerpt (خلاصه‌ی یک‌خطی) و body (متن پست).
+           ۳. در body هر رشته‌ی جدا یک پاراگراف است. قالب‌بندی ساده:
+              '## عنوان بخش'      تیتر داخل متن
+              '- یک مورد'         مورد لیست (چند مورد پشت سر هم = یک لیست)
+              **متن پررنگ**       پررنگ
+              `code`              کد داخل جمله
+              [متن لینک](https://example.com)   لینک
+           زمان مطالعه خودش حساب می‌شود و لازم نیست بنویسی.
+           دو پست زیر پست‌های شروع‌اند؛ هر وقت خواستی ویرایش یا حذفشان کن. */
+        var POSTS = [
+          {
+            id: 'why-i-write',
+            date: '2026-12-12',
+            tag: { fa: 'یادگیری', en: 'Learning' },
+            fa: {
+              title: 'چرا شروع کردم به نوشتن؟',
+              excerpt: 'بیشتر چیزهایی که بلدم را وسط یک پروژه‌ی واقعی یاد گرفته‌ام. این وبلاگ جایی است برای ثبت همان مسیر.',
+              body: [
+                'من برنامه‌نویسی را از کتاب شروع نکردم. بیشتر چیزهایی که امروز بلدم، وسط یک پروژه‌ی واقعی یاد گرفته‌ام؛ جایی که یک نیاز مشخص داشتم و باید برایش راه‌حل پیدا می‌کردم.',
+                'مشکل این روش این است که خیلی چیزها وسط راه گم می‌شوند. یک مسئله را حل می‌کنی، جلو می‌روی و چند هفته بعد یادت نیست دقیقاً چرا آن تصمیم را گرفتی. برای همین تصمیم گرفتم بنویسم.',
+                '## اینجا چه می‌نویسم؟',
+                '- پروژه‌هایی که می‌سازم و تصمیم‌هایی که وسط راه می‌گیرم',
+                '- چیزهایی که در فرانت‌اند یاد می‌گیرم، به زبان ساده',
+                '- اشتباه‌هایی که کردم و اگر دوباره شروع می‌کردم، چه‌کار می‌کردم',
+                'هدفم **درس دادن** نیست؛ خودم هنوز در مسیر یادگیری‌ام. هدف این است که مسیرم را ثبت کنم، هم برای خودم، هم برای کسی که چند قدم عقب‌تر از من است.',
+                'اگر تازه شروع کرده‌ای، پیشنهادم ساده است: یک پروژه‌ی کوچک ولی واقعی انتخاب کن و تمامش کن. همین.'
+              ]
+            },
+            en: {
+              title: 'Why I started writing',
+              excerpt: 'Most of what I know, I learned in the middle of a real project. This blog is where I keep track of that path.',
+              body: [
+                'I did not start programming from a book. Most of what I know today, I learned in the middle of a real project, where I had a specific need and had to find a solution for it.',
+                'The problem with learning this way is that a lot gets lost along the road. You solve something, move on, and a few weeks later you cannot remember exactly why you made that decision. That is why I decided to write.',
+                '## What I will write here',
+                '- The projects I build and the decisions I make along the way',
+                '- Things I learn in frontend, in plain language',
+                '- Mistakes I made, and what I would do if I started again',
+                'The goal is not to **teach**; I am still learning myself. The goal is to record the path, for myself and for anyone a few steps behind me.',
+                'If you are just starting, my advice is simple: pick a small but real project, and finish it. That is all.'
+              ]
+            }
+          },
+          {
+            id: 'building-setareh',
+            date: '2026-12-12',
+            tag: { fa: 'پروژه', en: 'Projects' },
+            fa: {
+              title: 'ساختن Setareh؛ وقتی رابط کاربری باید ساده بماند',
+              excerpt: 'کلاینت VPN ویندوزی روی هسته‌ی sing-box با Electron، و مهم‌ترین چیزی که از ساختنش یاد گرفتم.',
+              body: [
+                'Setareh یک کلاینت VPN برای ویندوز است که روی هسته‌ی `sing-box` کار می‌کند و رابطش را با `Electron` ساخته‌ام. ایده‌اش از یک نارضایتی ساده آمد: ابزارهایی که استفاده می‌کردم یا شلوغ بودند یا برای یک کار ساده، زیادی پیچیده.',
+                '## بخش سخت، کد نبود',
+                'سخت‌ترین بخش پروژه وصل کردن رابط به هسته نبود؛ **کم کردن** بود. هر قابلیتی که اضافه می‌کردم، صفحه را شلوغ‌تر می‌کرد. کاربر VPN در بیشتر وقت‌ها فقط یک چیز می‌خواهد: وصل شود و بفهمد وصل است یا نه.',
+                'پس قانونم این شد: هر چیزی که برای آن یک کار اصلی لازم نیست، یا حذف می‌شود یا یک لایه عقب‌تر می‌رود.',
+                '## چه یاد گرفتم؟',
+                '- وضعیت اتصال باید در یک نگاه معلوم باشد، نه با خواندن متن',
+                '- پیام خطا باید به زبان کاربر باشد، نه به زبان هسته',
+                '- رابط ساده اتفاقی ساده نمی‌شود؛ باید برایش تصمیم گرفت',
+                'همین نگاه را بعداً در Aether هم ادامه دادم، این بار با `Tauri` و `React`. ابزار عوض شد، ولی سؤال همان بود: چه چیزی را می‌شود حذف کرد؟'
+              ]
+            },
+            en: {
+              title: 'Building Setareh: keeping the interface simple',
+              excerpt: 'A Windows VPN client on the sing-box core, built with Electron, and the main thing building it taught me.',
+              body: [
+                'Setareh is a VPN client for Windows that runs on the `sing-box` core, with an interface I built in `Electron`. The idea came from a simple frustration: the tools I used were either cluttered or far too complicated for one simple job.',
+                '## The hard part was not the code',
+                'The hardest part was not connecting the interface to the core; it was **removing** things. Every feature I added made the screen busier. Most of the time, a VPN user wants one thing: to connect, and to know whether they are connected.',
+                'So my rule became this: anything that is not needed for that one main job either gets removed or moves one layer back.',
+                '## What I learned',
+                '- Connection status should be clear at a glance, not by reading text',
+                '- Error messages should speak the user’s language, not the core’s',
+                '- A simple interface does not happen by accident; you decide your way to it',
+                'I later carried the same thinking into Aether, this time with `Tauri` and `React`. The tools changed, but the question stayed the same: what can be removed?'
+              ]
+            }
+          }
+        ];
+
+        var blogList = document.getElementById('blog-list');
+        var blogPost = document.getElementById('blog-post');
+        var currentPostId = null;
+
+        function esc(s) {
+          return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        /* قالب‌بندی ساده‌ی داخل جمله: کد، لینک، پررنگ — روی متن امن‌شده */
+        function inline(s) {
+          var codes = [];
+          var out = esc(s).replace(/`([^`]+)`/g, function (m, c) {
+            codes.push(c);
+            return '\u0000' + (codes.length - 1) + '\u0000';
+          });
+          out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,
+            '<a href="$2" target="_blank" rel="noopener">$1</a>');
+          out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+          return out.replace(/\u0000(\d+)\u0000/g, function (m, i) {
+            return '<code>' + codes[Number(i)] + '</code>';
+          });
+        }
+        function renderBody(blocks) {
+          var html = '', list = [];
+          function flush() {
+            if (list.length) {
+              html += '<ul>' + list.map(function (i) { return '<li>' + inline(i) + '</li>'; }).join('') + '</ul>';
+              list = [];
+            }
+          }
+          (blocks || []).forEach(function (b) {
+            var t = String(b).trim();
+            if (!t) { flush(); return; }
+            if (t.indexOf('- ') === 0) { list.push(t.slice(2)); return; }
+            flush();
+            if (t.indexOf('### ') === 0) html += '<h5>' + inline(t.slice(4)) + '</h5>';
+            else if (t.indexOf('## ') === 0) html += '<h4>' + inline(t.slice(3)) + '</h4>';
+            else html += '<p>' + inline(t) + '</p>';
+          });
+          flush();
+          return html;
+        }
+        function postDate(post) {
+          var d = new Date(post.date + 'T00:00:00');
+          if (isNaN(d)) return esc(post.date);
+          return new Intl.DateTimeFormat(lang === 'fa' ? 'fa-IR' : 'en-US',
+            { year: 'numeric', month: 'long', day: 'numeric' }).format(d);
+        }
+        function readTime(post) {
+          var words = (post[lang].body || []).join(' ').split(/\s+/).filter(Boolean).length;
+          var mins = Math.max(1, Math.round(words / 180));
+          return mins.toLocaleString(lang === 'fa' ? 'fa-IR' : 'en-US') + ' ' + STRINGS[lang].minRead;
+        }
+        function postMeta(post) {
+          return '<div class="post-meta"><span class="tag">' + esc(post.tag[lang] || '') + '</span>' +
+            '<time datetime="' + esc(post.date) + '">' + postDate(post) + '</time>' +
+            '<span>' + readTime(post) + '</span></div>';
+        }
+        function sortedPosts() {
+          return POSTS.slice().sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
+        }
+
+        function renderBlog() {
+          var s = STRINGS[lang];
+          var posts = sortedPosts();
+          blogList.innerHTML = posts.length ? posts.map(function (post) {
+            return '<a class="post-card" href="#blog/' + encodeURIComponent(post.id) + '">' +
+              postMeta(post) +
+              '<h3>' + esc(post[lang].title) + '</h3>' +
+              '<p>' + esc(post[lang].excerpt) + '</p>' +
+              '<span class="read-more">' + s.readMore + ' <span class="arrow">→</span></span></a>';
+          }).join('') : '<p class="blog-empty">' + s.blogEmpty + '</p>';
+
+          var post = null;
+          posts.forEach(function (p) { if (p.id === currentPostId) post = p; });
+          if (post) {
+            blogPost.innerHTML =
+              '<a class="back-link" href="#blog"><span class="arrow">←</span> ' + s.backToBlog + '</a>' +
+              postMeta(post) +
+              '<h3>' + esc(post[lang].title) + '</h3>' +
+              '<div class="prose">' + renderBody(post[lang].body) + '</div>';
+            blogList.hidden = true;
+            blogPost.hidden = false;
+          } else {
+            currentPostId = null;
+            blogPost.hidden = true;
+            blogPost.innerHTML = '';
+            blogList.hidden = false;
+          }
+        }
+
+        /* مسیر هش: #blog فهرست، #blog/<id> خود پست — دکمه‌ی برگشت مرورگر کار می‌کند */
+        function handleRoute(forced) {
+          var h = typeof forced === 'string' ? forced : location.hash;
+          var isPost = h.indexOf('#blog/') === 0;
+          var next = isPost ? decodeURIComponent(h.slice('#blog/'.length)) : null;
+          var changed = next !== currentPostId;
+          if (changed || h === '#blog') {
+            currentPostId = next;
+            renderBlog();
+          }
+          if (isPost || h === '#blog') {
+            document.getElementById('blog').scrollIntoView();
+          } else if (changed && h.length > 1) {
+            /* ارتفاع بخش وبلاگ عوض شد؛ مقصد لینک را دوباره سر جایش ببر */
+            var target = document.getElementById(h.slice(1));
+            if (target) target.scrollIntoView();
+          }
+        }
+        window.addEventListener('hashchange', function () { handleRoute(); });
+        window.addEventListener('popstate', function () { handleRoute(); });
+        /* کلیک روی لینک‌های وبلاگ را خودمان مدیریت می‌کنیم تا در هر محیطی کار کند */
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest ? e.target.closest('a[href^="#blog"]') : null;
+          if (!a) return;
+          var hash = a.getAttribute('href');
+          if (hash !== '#blog' && hash.indexOf('#blog/') !== 0) return;
+          e.preventDefault();
+          if (location.hash !== hash) {
+            try { history.pushState(null, '', hash); } catch (err) { /* هش عوض نشد؛ نمایش را دستی عوض می‌کنیم */ }
+          }
+          handleRoute(hash);
+        });
+        renderBlog();
+        if (location.hash.indexOf('#blog/') === 0) handleRoute();
+
+        /* ---------------- terminal typing ---------------- */
+        var LINES = [
+          ['whoami', 'Erfan, frontend developer'],
+          ['skills', 'HTML · CSS · JS · React · Python'],
+          ['status', 'building real projects, step by step']
+        ];
+        var term = document.getElementById('term');
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function lineHTML(cmd, out) {
+          return '<span class="prompt">$</span> <span class="cmd">' + cmd + '</span>' +
+                 (out ? ' <span class="out">→ ' + out + '</span>' : '');
+        }
+        function renderAll() {
+          term.innerHTML = LINES.map(function (l) { return lineHTML(l[0], l[1]); }).join('\n') +
+            '\n<span class="prompt">$</span> <span class="cursor"></span>';
+        }
+
+        if (reduced) {
+          renderAll();
+        } else {
+          var doneLines = [];
+          var li = 0, ci = 0, phase = 'type';
+          function paint(current) {
+            var parts = doneLines.slice();
+            if (current != null) parts.push(current);
+            term.innerHTML = parts.join('\n') + '<span class="cursor"></span>';
+          }
+          function tick() {
+            var cmd = LINES[li][0], out = LINES[li][1];
+            if (phase === 'type') {
+              ci++;
+              paint(lineHTML(cmd.slice(0, ci), ''));
+              if (ci >= cmd.length) { phase = 'out'; return setTimeout(tick, 340); }
+              return setTimeout(tick, 65 + Math.random() * 70);
+            }
+            if (phase === 'out') {
+              doneLines.push(lineHTML(cmd, out));
+              li++; ci = 0; phase = 'type';
+              if (li >= LINES.length) {
+                paint(null);
+                term.innerHTML = doneLines.join('\n') + '\n<span class="prompt">$</span> <span class="cursor"></span>';
+                return setTimeout(function () { doneLines = []; li = 0; tick(); }, 5200);
+              }
+              paint(null);
+              return setTimeout(tick, 480);
+            }
+          }
+          tick();
+        }
+
+        /* ---------------- scroll reveal ---------------- */
+        var revealEls = document.querySelectorAll('.reveal');
+        if (reduced || !('IntersectionObserver' in window)) {
+          revealEls.forEach(function (el) { el.classList.add('in'); });
+        } else {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          revealEls.forEach(function (el) { io.observe(el); });
+        }
+
+        document.getElementById('year').textContent = String(new Date().getFullYear());
+      })();
+    </script>
+  </body>
+</html>
