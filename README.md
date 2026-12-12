@@ -1,4 +1,4 @@
-# thesaikopasu.cv
+# buildlog.cv
 
 Personal portfolio and blog of Erfan — a single static `index.html`
 (no backend, no build step), hosted on GitHub Pages with the custom
