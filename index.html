@@ -191,6 +191,9 @@
       .card h3 .latin { direction: ltr; unicode-bidi: embed; }
       .card p { color: var(--muted); margin: 10px 0 22px; flex: 1; }
       .tags { display: flex; gap: 7px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+      .proj-links { display: flex; gap: 16px; margin-top: 18px; font-size: 14.5px; font-weight: 650; }
+      .proj-links a { color: var(--green); text-decoration: none; }
+      .proj-links a:hover { text-decoration: underline; }
       .tags li {
         font-family: var(--mono); font-size: 12.5px; color: var(--green);
         border: 1px solid #26382b; background: #101a12; border-radius: 6px;
@@ -385,6 +388,17 @@
 
           <div class="projects" id="project-grid">
             <article class="card reveal" data-cat="apps">
+              <span class="cat">Web App</span>
+              <h3>فیلم‌چین</h3>
+              <p data-i18n="pFilmchin">انتخاب‌گر فارسی فیلم؛ تصادفی و سلیقه‌محور یا بر اساس ژانر، با لیست «دیده‌ها» و ورود با کد ایمیلی. روی نت ضعیف ایران هم باز می‌شود.</p>
+              <ul class="tags"><li>Next.js</li><li>React</li><li>TMDB</li></ul>
+              <div class="proj-links">
+                <a href="https://filmchin.buildlog.cv" target="_blank" rel="noopener" data-i18n="projLive">دیدن سایت ↗</a>
+                <a href="https://github.com/thesaikopasu/filmchin" target="_blank" rel="noopener">GitHub ↗</a>
+              </div>
+            </article>
+
+            <article class="card reveal" data-cat="apps">
               <span class="cat">Desktop App</span>
               <h3><span class="latin">Aether</span></h3>
               <p data-i18n="pAether">کلاینت VPN دسکتاپ با Tauri و React؛ رابطی سبک و سریع برای مدیریت اتصال، بدون شلوغی اضافه.</p>
@@ -530,6 +544,7 @@
             projectsTitle: 'پروژه‌های منتخب',
             projectsIntro: 'پروژه‌هایی که برای حل یک نیاز واقعی ساخته‌ام — برای خودم، برای استفاده‌ی روزمره، و برای یاد گرفتن عمیق‌تر.',
             filterAll: 'همه', filterApps: 'اپلیکیشن‌ها', filterBots: 'ربات‌ها',
+            pFilmchin: 'انتخاب‌گر فارسی فیلم؛ تصادفی و سلیقه‌محور یا بر اساس ژانر، با لیست «دیده‌ها» و ورود با کد ایمیلی. روی نت ضعیف ایران هم باز می‌شود.', projLive: 'دیدن سایت ↗',
             pAether: 'کلاینت VPN دسکتاپ با Tauri و React؛ رابطی سبک و سریع برای مدیریت اتصال، بدون شلوغی اضافه.',
             pSetarehTitle: 'Setareh',
             pWin: 'کلاینت VPN ویندوزی روی هسته‌ی sing-box، ساخته‌شده با Electron برای تجربه‌ای ساده و قابل‌اعتماد.',
@@ -561,6 +576,7 @@
             projectsTitle: 'Selected projects',
             projectsIntro: 'Things I built to solve a real need — for myself, for everyday use, and to learn more deeply.',
             filterAll: 'All', filterApps: 'Apps', filterBots: 'Bots',
+            pFilmchin: 'A Persian movie picker — taste-weighted random picks or by genre, with a seen-films list and email-code login. Built to open well even on weak Iranian networks.', projLive: 'Visit site ↗',
             pAether: 'A desktop VPN client built with Tauri and React — a light, fast interface for managing connections, with no extra clutter.',
             pSetarehTitle: 'Setareh',
             pWin: 'A Windows VPN client on the sing-box core, built with Electron for a simple, reliable experience.',
