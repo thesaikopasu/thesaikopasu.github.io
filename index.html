@@ -667,6 +667,55 @@
            دو پست زیر پست‌های شروع‌اند؛ هر وقت خواستی ویرایش یا حذفشان کن. */
         var POSTS = [
           {
+            id: 'building-filmchin',
+            date: '2026-12-15',
+            tag: { fa: 'پروژه', en: 'Projects' },
+            fa: {
+              title: 'فیلم‌چین رو ساختم؛ وقتی انتخاب فیلم از خود فیلم سخت‌تره',
+              excerpt: 'یه فیلم‌چین فارسی که رندوم فیلم می‌چینه و فیلم‌های دیده رو دوباره پیشنهاد نمی‌ده.',
+              body: [
+                'حوصله‌م سر رفته بود و گفتم یه پروژه‌ی کوچیک بسازم. شد فیلم‌چین: [filmchin.buildlog.cv](https://filmchin.buildlog.cv)',
+                '## چی ساختم؟',
+                '- یه بخش تصادفی و یه بخش ژانر؛ ژانر رو انتخاب می‌کنی، یه فیلم از همون ژانر می‌چینه',
+                '- یه بخش «دیده‌ها» که فیلم‌هایی که دیدی رو ثبت می‌کنی، حتی با پیست کردن یه لیست متنی',
+                '- فیلم‌های دیده دیگه پیشنهاد نمی‌شن',
+                '- انتخاب‌ها به سلیقه‌ی خودم نزدیکن: بیشتر فیلم‌های تاریک و هوشمند، یه کم هم کمدی آشوبناک',
+                '- ورود فقط با کد ایمیله، رمز نداره؛ لیست دیده‌ها بین گوشی و کامپیوتر یکی می‌مونه',
+                'از صفر شروع نکردم. Screenbox رو که لایسنس MIT داره فورک کردم و ایده‌های خودم رو روش سوار کردم.',
+                '## کجا گیر کردم؟',
+                '- داده‌ی فیلم‌ها از TMDB میاد و کاربر ایرانی با نت ضعیف و فیلتر نباید مستقیم به TMDB وصل بشه',
+                '- فیلم اول صفحه گاهی انگلیسی می‌اومد، چون بعضی فیلم‌ها توی TMDB اسم فارسی ندارن',
+                '- ژانرها صفحه رو شلوغ می‌کردن، در حالی که بیشتر کاربرا روی گوشی‌ان',
+                '## چطور حلش کردم؟',
+                '- سرور ما با TMDB حرف می‌زنه، کاربر فقط با سایت ما؛ پوسترها هم سبک و کش‌دارن',
+                '- حالا فیلم‌چین فقط از بین فیلم‌هایی انتخاب می‌کنه که اسم فارسی دارن',
+                '- ژانرها شدن یه کشویی «انتخاب ژانر» که یه ردیف جا می‌گیره؛ «فیلم هندی» رو هم بهش اضافه کردم'
+              ]
+            },
+            en: {
+              title: 'I built Filmchin: when picking a film is harder than the film',
+              excerpt: 'A Persian film picker that picks by my taste and never suggests films I have already seen.',
+              body: [
+                'I was bored and decided to build a small project. It became Filmchin: [filmchin.buildlog.cv](https://filmchin.buildlog.cv)',
+                '## What did I build?',
+                '- A random section and a genre section; pick a genre and it picks a film from it',
+                '- A seen-films section where you register what you have watched, even by pasting a plain-text list',
+                '- Seen films are never suggested again',
+                '- Picks lean toward my taste: mostly dark, intelligent films, with some chaotic comedy',
+                '- Login is email-code only, no password; the seen list stays in sync between phone and computer',
+                'I did not start from zero. I forked Screenbox, which is MIT-licensed, and built my own ideas on top of it.',
+                '## Where did I get stuck?',
+                '- Film data comes from TMDB, and an Iranian user on a weak, filtered network should not have to connect to TMDB directly',
+                '- The first film on the page sometimes showed in English, because some titles have no Persian name in TMDB',
+                '- The genres crowded the page, while most users are on phones',
+                '## How did I solve it?',
+                '- Our server talks to TMDB; the user only talks to our site, and posters are light and cached',
+                '- Filmchin now only picks from titles that have a Persian name',
+                '- Genres became a single «انتخاب ژانر» dropdown that takes one row; I added an Indian-film option to it too'
+              ]
+            }
+          },
+          {
             id: 'why-buildlog',
             date: '2026-12-13',
             tag: { fa: 'یادداشت', en: 'Notes' },
